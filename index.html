@@ -1,0 +1,1998 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebGuide | Інтерактивний посібник з вебпрограмування</title>
+  <meta name="description" content="WebGuide — інтерактивна платформа для вивчення вебпрограмування. Навчайтесь через модулі, практичні завдання та онлайн-редактор коду."/>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="shortcut icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="favicon.png"/>
+
+  <!-- Modern font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+  <style>
+    *{padding:0;margin:0;box-sizing:border-box}
+
+    :root{
+      --bg:#f7f7fb;
+      --bg-soft:#efeff8;
+      --surface:#ffffff;
+      --surface-2:rgba(255,255,255,.72);
+      --text:#101322;
+      --muted:#667085;
+      --line:#e4e7f0;
+      --accent:#6557ff;
+      --accent-dark:#4338ca;
+      --accent-soft:#ebe9ff;
+      --radius-lg:28px;
+      --radius-md:20px;
+      --radius-sm:14px;
+      --shadow-sm:0 8px 24px rgba(16,19,34,.06);
+      --shadow-md:0 22px 60px rgba(16,19,34,.10);
+    }
+
+    html[data-theme="dark"]{
+      --bg:#0d1020;
+      --bg-soft:#14182b;
+      --surface:#171b2f;
+      --surface-2:rgba(23,27,47,.76);
+      --text:#f5f7ff;
+      --muted:#aeb7cc;
+      --line:rgba(255,255,255,.12);
+      --accent:#8b7cff;
+      --accent-dark:#a99eff;
+      --accent-soft:rgba(139,124,255,.16);
+      --shadow-sm:0 8px 24px rgba(0,0,0,.22);
+      --shadow-md:0 24px 70px rgba(0,0,0,.34);
+    }
+
+    html{scroll-behavior:smooth}
+
+    body{
+      min-height:100vh;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(101,87,255,.16), transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(15,23,42,.08), transparent 30%),
+        linear-gradient(180deg,#fbfbff 0%,var(--bg) 45%,#ffffff 100%);
+      font-family:'Nunito Sans',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      overflow-x:hidden;
+      transition:background .25s ease,color .25s ease;
+    }
+
+    html[data-theme="dark"] body{
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139,124,255,.22), transparent 30%),
+        radial-gradient(circle at 88% 16%, rgba(255,255,255,.06), transparent 32%),
+        linear-gradient(180deg,#0a0d1a 0%,var(--bg) 48%,#0a0d1a 100%);
+    }
+
+    a{text-decoration:none;color:inherit}
+    button,input{font-family:inherit}
+
+    .container{
+      width:min(1180px, calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    .icon{
+      width:28px;
+      height:28px;
+      stroke:currentColor;
+      fill:none;
+      stroke-width:1.7;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      flex-shrink:0;
+    }
+
+    .icon-lg{
+      width:38px;
+      height:38px;
+    }
+
+    .btn{
+      min-height:42px;
+      padding:0 18px;
+      border:1px solid transparent;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      color:#fff;
+      background:var(--accent);
+      font-size:14px;
+      font-weight:700;
+      line-height:1;
+      cursor:pointer;
+      transition:.25s ease;
+      box-shadow:0 10px 24px rgba(101,87,255,.22);
+      width:auto;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      background:var(--accent-dark);
+      box-shadow:0 16px 34px rgba(101,87,255,.28);
+    }
+
+    .btn-small{
+      min-height:38px;
+      padding:0 16px;
+      font-size:13px;
+    }
+
+    .btn-outline{
+      color:var(--text);
+      background:rgba(255,255,255,.65);
+      border-color:var(--line);
+      box-shadow:none;
+    }
+
+    .btn-outline:hover{
+      color:var(--accent);
+      background:#fff;
+      border-color:rgba(101,87,255,.28);
+      box-shadow:0 12px 26px rgba(16,19,34,.06);
+    }
+
+    .section{
+      padding:96px 0;
+    }
+
+    .section-head{
+      max-width:690px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:16px;
+      color:var(--accent);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:26px;
+      height:1px;
+      background:currentColor;
+      opacity:.65;
+    }
+
+    .section-title{
+      font-size:clamp(30px, 4vw, 48px);
+      line-height:1.05;
+      letter-spacing:-.025em;
+      font-weight:800;
+      color:var(--text);
+    }
+
+    .section-desc{
+      margin-top:18px;
+      max-width:560px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.8;
+    }
+
+    /* HEADER */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      padding:18px 0;
+      background:rgba(247,247,251,.78);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(228,231,240,.75);
+    }
+
+    .header-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      font-size:20px;
+      letter-spacing:-.025em;
+      white-space:nowrap;
+    }
+
+    .logo-mark{
+      width:42px;
+      height:42px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+
+    .logo-mark img{
+      width:42px;
+      height:42px;
+      object-fit:contain;
+      display:block;
+    }
+
+    .brand-name{
+      display:inline-flex;
+      align-items:center;
+      gap:0;
+    }
+
+    .brand-web{
+      color:var(--text);
+    }
+
+    .brand-guide{
+      color:var(--accent);
+    }
+
+    .nav-list{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      list-style:none;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .nav-list a{
+      display:inline-flex;
+      padding:9px 11px;
+      border-radius:999px;
+      transition:.22s ease;
+    }
+
+    .nav-list a:hover{
+      color:var(--accent);
+      background:var(--accent-soft);
+    }
+
+    .auth-buttons{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .header-controls{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .icon-btn{
+      min-width:40px;
+      height:38px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      color:var(--text);
+      background:rgba(255,255,255,.62);
+      font-size:12px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.22s ease;
+    }
+
+    html[data-theme="dark"] .icon-btn{
+      background:rgba(255,255,255,.06);
+    }
+
+    .icon-btn:hover{
+      color:var(--accent);
+      border-color:rgba(101,87,255,.28);
+      transform:translateY(-1px);
+    }
+
+    .lang-toggle{
+      min-width:42px;
+      height:38px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text);
+      background:rgba(255,255,255,.62);
+      font-size:12px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.22s ease;
+    }
+
+    html[data-theme="dark"] .lang-toggle{
+      background:rgba(255,255,255,.06);
+    }
+
+    .lang-toggle:hover{
+      color:var(--accent);
+      border-color:rgba(101,87,255,.28);
+      transform:translateY(-1px);
+    }
+
+    .theme-sun{display:none}
+    html[data-theme="dark"] .theme-moon{display:none}
+    html[data-theme="dark"] .theme-sun{display:block}
+
+
+    html[data-theme="dark"] .header{
+      background:rgba(13,16,32,.78);
+      border-bottom-color:rgba(255,255,255,.1);
+    }
+
+    html[data-theme="dark"] .mini-card,
+    html[data-theme="dark"] .module-card,
+    html[data-theme="dark"] .feature-main,
+    html[data-theme="dark"] .feature-stack .feature-card,
+    html[data-theme="dark"] .faq-item,
+    html[data-theme="dark"] .doc-card,
+    html[data-theme="dark"] .code-window{
+      background:var(--surface);
+      border-color:var(--line);
+    }
+
+    html[data-theme="dark"] .window-top,
+    html[data-theme="dark"] .hero-kicker{
+      background:rgba(23,27,47,.72);
+      border-color:var(--line);
+    }
+
+    html[data-theme="dark"] .code-body{
+      background:
+        linear-gradient(90deg, rgba(139,124,255,.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(139,124,255,.05) 1px, transparent 1px),
+        #12162a;
+      background-size:26px 26px;
+    }
+
+    html[data-theme="dark"] .pill,
+    html[data-theme="dark"] .meta-pill{
+      background:rgba(255,255,255,.06);
+      border-color:var(--line);
+      color:var(--muted);
+    }
+
+    html[data-theme="dark"] .progress-card,
+    html[data-theme="dark"] .stats,
+    html[data-theme="dark"] .how-section,
+    html[data-theme="dark"] footer{
+      background:#080b16;
+    }
+
+    html[data-theme="dark"] .modules-section,
+    html[data-theme="dark"] .docs{
+      background:linear-gradient(180deg,rgba(13,16,32,.2),rgba(13,16,32,.9)),var(--bg-soft);
+    }
+
+    /* HERO */
+    .hero{
+      padding:88px 0 58px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0, 1.05fr) minmax(340px, .95fr);
+      align-items:center;
+      gap:64px;
+    }
+
+    .hero-kicker{
+      width:max-content;
+      max-width:100%;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:22px;
+      padding:8px 12px;
+      border:1px solid rgba(101,87,255,.17);
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .hero-kicker .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 5px rgba(101,87,255,.12);
+    }
+
+    .hero-heading{
+      max-width:720px;
+      font-size:clamp(44px, 6.4vw, 78px);
+      line-height:.96;
+      letter-spacing:-.045em;
+      font-weight:800;
+    }
+
+    .hero-heading .grad{
+      background:linear-gradient(135deg,var(--accent),#111827);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero-description{
+      margin-top:26px;
+      max-width:570px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.75;
+    }
+
+    .hero-actions{
+      margin-top:32px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .hero-note{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .hero-panel{
+      position:relative;
+      min-height:520px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .orbit-card{
+      position:absolute;
+      z-index:2;
+      background:var(--surface-2);
+      border:1px solid rgba(228,231,240,.9);
+      border-radius:18px;
+      padding:14px 16px;
+      box-shadow:var(--shadow-sm);
+      backdrop-filter:blur(14px);
+      color:var(--text);
+      font-size:13px;
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      animation:float 5.5s ease-in-out infinite;
+    }
+
+    .orbit-card svg{
+      width:20px;
+      height:20px;
+      color:var(--accent);
+    }
+
+    .oc-1{left:12px;top:76px}
+    .oc-2{right:8px;top:142px;animation-delay:-1.4s}
+    .oc-3{left:36px;bottom:98px;animation-delay:-2.4s}
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-13px)}
+    }
+
+    .code-window{
+      width:min(100%, 450px);
+      border-radius:32px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(228,231,240,.95);
+      box-shadow:var(--shadow-md);
+      backdrop-filter:blur(16px);
+      overflow:hidden;
+      transform:rotate(1.3deg);
+    }
+
+    .window-top{
+      height:54px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 20px;
+      border-bottom:1px solid var(--line);
+      background:rgba(255,255,255,.66);
+    }
+
+    .traffic{
+      display:flex;
+      gap:8px;
+    }
+
+    .traffic span{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      border:1px solid rgba(16,19,34,.14);
+      background:#fff;
+    }
+
+    .window-title{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .code-body{
+      padding:24px;
+      background:
+        linear-gradient(90deg, rgba(101,87,255,.035) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(101,87,255,.035) 1px, transparent 1px),
+        #fff;
+      background-size:26px 26px;
+    }
+
+    .code-line{
+      display:grid;
+      grid-template-columns:34px 1fr;
+      gap:16px;
+      align-items:center;
+      margin-bottom:13px;
+      font-size:14px;
+      font-weight:700;
+      color:#344054;
+    }
+
+    .code-line:last-child{margin-bottom:0}
+
+    .line-num{
+      color:#98a2b3;
+      text-align:right;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .pill{
+      display:inline-flex;
+      width:max-content;
+      max-width:100%;
+      padding:9px 12px;
+      border-radius:12px;
+      background:var(--bg-soft);
+      color:#475467;
+    }
+
+    .pill.accent{
+      background:var(--accent-soft);
+      color:var(--accent);
+    }
+
+    .progress-card{
+      margin:24px;
+      padding:20px;
+      border-radius:24px;
+      background:#111827;
+      color:#fff;
+      box-shadow:0 20px 50px rgba(17,24,39,.18);
+    }
+
+    .progress-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      margin-bottom:16px;
+    }
+
+    .progress-title{
+      font-size:15px;
+      font-weight:800;
+    }
+
+    .progress-percent{
+      color:#c7d2fe;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .progress-track{
+      height:9px;
+      border-radius:999px;
+      overflow:hidden;
+      background:rgba(255,255,255,.14);
+    }
+
+    .progress-track span{
+      display:block;
+      width:74%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ffffff,var(--accent-soft));
+    }
+
+    /* INTRO CARDS */
+    .intro-cards{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+      margin-top:54px;
+    }
+
+    .mini-card{
+      position:relative;
+      padding:28px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-md);
+      background:rgba(255,255,255,.76);
+      box-shadow:var(--shadow-sm);
+      overflow:hidden;
+      transition:.25s ease;
+    }
+
+    .mini-card::after{
+      content:"";
+      position:absolute;
+      inset:auto 24px 0 24px;
+      height:3px;
+      border-radius:999px 999px 0 0;
+      background:var(--accent);
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:.25s ease;
+    }
+
+    .mini-card:hover{
+      transform:translateY(-5px);
+      box-shadow:var(--shadow-md);
+      border-color:rgba(101,87,255,.22);
+    }
+
+    .mini-card:hover::after{
+      transform:scaleX(1);
+    }
+
+    .mini-icon{
+      width:56px;
+      height:56px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      color:var(--accent);
+      background:var(--accent-soft);
+      margin-bottom:22px;
+    }
+
+    .mini-title{
+      font-size:18px;
+      font-weight:800;
+      letter-spacing:-.02em;
+      margin-bottom:10px;
+    }
+
+    .mini-text{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.75;
+    }
+
+    /* STATS */
+    .stats{
+      margin-top:36px;
+      padding:30px;
+      border-radius:var(--radius-lg);
+      background:#111827;
+      color:#fff;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      box-shadow:var(--shadow-md);
+    }
+
+    .stat{
+      padding:10px 18px;
+      border-right:1px solid rgba(255,255,255,.12);
+    }
+
+    .stat:last-child{border-right:none}
+
+    .stat-num{
+      font-size:38px;
+      line-height:1;
+      letter-spacing:-.03em;
+      font-weight:800;
+    }
+
+    .stat-num span{
+      color:#a5b4fc;
+      font-size:.68em;
+    }
+
+    .stat-label{
+      margin-top:8px;
+      color:rgba(255,255,255,.62);
+      font-size:13px;
+      font-weight:700;
+    }
+
+    /* MODULES */
+    .modules-section{
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.82)),
+        var(--bg-soft);
+    }
+
+    .modules-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      margin-top:44px;
+    }
+
+    .module-card{
+      position:relative;
+      min-height:290px;
+      padding:34px 30px 30px;
+      border-radius:var(--radius-lg);
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+      overflow:hidden;
+      transition:.25s ease;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .module-card:hover{
+      transform:translateY(-7px);
+      box-shadow:var(--shadow-md);
+      border-color:rgba(101,87,255,.25);
+    }
+
+    .module-card::before{
+      content:attr(data-tech);
+      position:absolute;
+      right:-8px;
+      bottom:-20px;
+      color:#111827;
+      opacity:.035;
+      font-size:92px;
+      line-height:1;
+      font-weight:800;
+      letter-spacing:-.08em;
+    }
+
+    .module-head{
+      position:absolute;
+      top:28px;
+      right:30px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:16px;
+      margin-bottom:0;
+      z-index:2;
+    }
+
+    .module-level{
+      padding:7px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      background:var(--bg);
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .mod-name{
+      font-size:42px;
+      line-height:1;
+      letter-spacing:-.035em;
+      font-weight:800;
+      margin:0 0 18px;
+      padding-right:128px;
+      position:relative;
+      z-index:1;
+    }
+
+    .mod-desc{
+      position:relative;
+      z-index:1;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.75;
+      margin-bottom:24px;
+    }
+
+    .mod-meta{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:auto;
+    }
+
+    .meta-pill{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#475467;
+      background:#fff;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .meta-pill svg{
+      width:15px;
+      height:15px;
+      color:var(--accent);
+    }
+
+    /* FEATURES */
+    .features-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:22px;
+      margin-top:44px;
+    }
+
+    .feature-main,
+    .feature-stack .feature-card{
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:#fff;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .feature-main{
+      min-height:460px;
+      padding:36px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .feature-main::after{
+      content:"";
+      position:absolute;
+      right:-80px;
+      top:-80px;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:rgba(101,87,255,.12);
+      filter:blur(4px);
+    }
+
+    .feature-main .mini-icon{
+      margin-bottom:26px;
+    }
+
+    .feature-title{
+      max-width:520px;
+      font-size:34px;
+      line-height:1.08;
+      letter-spacing:-.03em;
+      font-weight:800;
+    }
+
+    .feature-desc{
+      max-width:580px;
+      margin-top:18px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.8;
+    }
+
+    .feature-note{
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      margin-top:34px;
+      padding:18px;
+      border-radius:20px;
+      color:#dbeafe;
+      background:#111827;
+      font-size:14px;
+      line-height:1.65;
+    }
+
+    .feature-note svg{
+      color:#a5b4fc;
+      margin-top:2px;
+    }
+
+    .feature-stack{
+      display:grid;
+      gap:22px;
+    }
+
+    .feature-card{
+      padding:26px;
+      transition:.25s ease;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-5px);
+      box-shadow:var(--shadow-md);
+      border-color:rgba(101,87,255,.2);
+    }
+
+    .feature-card-row{
+      display:flex;
+      align-items:flex-start;
+      gap:18px;
+    }
+
+    .feature-card .mini-icon{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      margin:0;
+    }
+
+    .feature-card h3{
+      font-size:17px;
+      line-height:1.2;
+      letter-spacing:-.025em;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .feature-card p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.65;
+    }
+
+    /* HOW */
+    .how-section{
+      background:#111827;
+      color:#fff;
+    }
+
+    .how-section .section-title{
+      color:#fff;
+    }
+
+    .how-section .section-desc{
+      color:rgba(255,255,255,.62);
+    }
+
+    .how-section .eyebrow{
+      color:#a5b4fc;
+    }
+
+    .steps-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-top:46px;
+    }
+
+    .step-card{
+      padding:28px;
+      min-height:250px;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:24px;
+      background:rgba(255,255,255,.055);
+      transition:.25s ease;
+    }
+
+    .step-card:hover{
+      background:rgba(255,255,255,.085);
+      transform:translateY(-5px);
+    }
+
+    .step-num{
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      color:#111827;
+      background:#fff;
+      font-weight:800;
+      margin-bottom:28px;
+    }
+
+    .step-card h3{
+      color:#fff;
+      font-size:17px;
+      line-height:1.25;
+      letter-spacing:-.02em;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .step-card p{
+      color:rgba(255,255,255,.62);
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    /* FAQ */
+    .faq-list{
+      margin-top:42px;
+      max-width:900px;
+      display:grid;
+      gap:12px;
+    }
+
+    .faq-item{
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:#fff;
+      box-shadow:var(--shadow-sm);
+      overflow:hidden;
+    }
+
+    .faq-q{
+      width:100%;
+      padding:22px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      border:0;
+      background:transparent;
+      color:var(--text);
+      text-align:left;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .faq-arrow{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:var(--accent);
+      background:var(--accent-soft);
+      flex-shrink:0;
+      transition:.25s ease;
+    }
+
+    .faq-arrow svg{
+      width:17px;
+      height:17px;
+    }
+
+    .faq-item.open .faq-arrow{
+      transform:rotate(180deg);
+    }
+
+    .faq-a{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .3s ease;
+    }
+
+    .faq-item.open .faq-a{
+      max-height:230px;
+    }
+
+    .faq-a-inner{
+      padding:0 24px 22px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    /* DOCS */
+    .docs{
+      background:linear-gradient(180deg,#fff,var(--bg));
+    }
+
+    .doc-cards{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+      margin-top:34px;
+      max-width:820px;
+    }
+
+    .doc-card{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:24px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:#fff;
+      box-shadow:var(--shadow-sm);
+      transition:.25s ease;
+    }
+
+    .doc-card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(101,87,255,.23);
+      box-shadow:var(--shadow-md);
+    }
+
+    .doc-left{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      min-width:0;
+    }
+
+    .doc-text{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      min-width:0;
+    }
+
+    .doc-left .mini-icon{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      margin:0;
+    }
+
+    .doc-title{
+      font-size:16px;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+
+    .doc-sub{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .doc-arrow{
+      color:var(--accent);
+    }
+
+    /* FOOTER */
+    footer{
+      padding:34px 0;
+      color:rgba(255,255,255,.62);
+      background:#111827;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .foot-logo{
+      color:#fff;
+      font-size:18px;
+      font-weight:800;
+      letter-spacing:-.025em;
+    }
+
+    .foot-links{
+      display:flex;
+      gap:18px;
+    }
+
+    .foot-links a{
+      transition:.22s ease;
+    }
+
+    .foot-links a:hover{
+      color:#fff;
+    }
+
+    /* REVEAL */
+    .rv{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+    }
+
+    .rv.on{
+      opacity:1;
+      transform:none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:1050px){
+      .nav-list{display:none}
+      .hero-grid{grid-template-columns:1fr;gap:38px}
+      .hero-panel{min-height:430px}
+      .features-grid{grid-template-columns:1fr}
+      .steps-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width:820px){
+      .container{width:min(100% - 28px, 1180px)}
+      .section{padding:72px 0}
+      .auth-buttons .btn-outline{display:none}
+      .hero{padding:64px 0 40px}
+      .hero-heading{font-size:clamp(40px, 12vw, 64px)}
+      .hero-description{font-size:16px}
+      .intro-cards,
+      .modules-grid,
+      .stats{
+        grid-template-columns:1fr;
+      }
+      .stat{
+        border-right:0;
+        border-bottom:1px solid rgba(255,255,255,.12);
+        padding:16px 8px;
+      }
+      .stat:last-child{border-bottom:0}
+      .doc-cards{grid-template-columns:1fr}
+      .orbit-card{display:none}
+      .code-window{transform:none}
+    }
+
+    @media (max-width:560px){
+      .header{padding:14px 0}
+      .logo{font-size:18px}
+      .logo-mark{width:38px;height:38px}
+      .logo-mark img{width:38px;height:38px}
+      .auth-buttons{gap:8px}
+      .header-controls{gap:7px}
+      .icon-btn,.lang-toggle{min-width:36px;height:36px}
+      .btn{min-height:38px;padding:0 13px;font-size:12px}
+      .hero-kicker{font-size:12px}
+      .hero-actions{align-items:flex-start;flex-direction:column}
+      .hero-panel{min-height:auto}
+      .code-body{padding:18px}
+      .progress-card{margin:18px}
+      .steps-grid{grid-template-columns:1fr}
+      .feature-main{padding:26px;min-height:auto}
+      .feature-title{font-size:28px}
+      .mini-card,.step-card{padding:24px}
+      .module-card{padding:28px 24px 24px}
+      .module-head{top:24px;right:24px}
+      .mod-name{padding-right:112px}
+      footer{text-align:center}
+      .footer-row{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-row">
+    <a href="index.html" class="logo" aria-label="WebGuide">
+      <span class="logo-mark">
+        <img src="favicon.png" alt="" aria-hidden="true"/>
+      </span>
+      <span class="brand-name"><span class="brand-web">Web</span><span class="brand-guide">Guide</span></span>
+    </a>
+
+    <nav aria-label="Головна навігація">
+      <ul class="nav-list">
+        <li><a href="#about" data-i18n="navAbout">Про платформу</a></li>
+        <li><a href="#modules" data-i18n="navModules">Модулі</a></li>
+        <li><a href="#features" data-i18n="navFeatures" data-i18n="featuresEyebrow">Можливості</a></li>
+        <li><a href="#how" data-i18n="navHow" data-i18n="howEyebrow">Як це працює</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="guide.html" data-i18n="navGuide">Посібник</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Перемкнути тему">
+        <svg class="icon theme-moon" style="width:17px;height:17px" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/>
+        </svg>
+        <svg class="icon theme-sun" style="width:17px;height:17px" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/>
+          <path d="M12 20v2"/>
+          <path d="M4.93 4.93l1.41 1.41"/>
+          <path d="M17.66 17.66l1.41 1.41"/>
+          <path d="M2 12h2"/>
+          <path d="M20 12h2"/>
+          <path d="M4.93 19.07l1.41-1.41"/>
+          <path d="M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      <div class="auth-buttons">
+        <a href="#" class="btn btn-outline btn-small" data-i18n="login">Увійти</a>
+        <a href="#" class="btn btn-small" data-i18n="register">Реєстрація</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero container" id="about">
+    <div class="hero-grid">
+      <div class="hero-content rv">
+        <div class="hero-kicker"><span class="dot"></span> <span data-i18n="heroKicker">Інтерактивне навчання веброзробки</span></div>
+        <h1 class="hero-heading"><span data-i18n="heroTitleA">Навчання, що</span> <span class="grad" data-i18n="heroTitleB">підлаштовується</span> <span data-i18n="heroTitleC">під вас</span></h1>
+        <p class="hero-description" data-i18n="heroDesc">
+          WebGuide аналізує помилки, підказує слабкі місця та допомагає вивчати HTML, CSS і JavaScript через практику, короткі теми та персональні рекомендації.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-small">
+            <span data-i18n="startBtn">Розпочати шлях</span>
+            <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-panel rv" aria-label="Візуальний приклад інтерфейсу WebGuide">
+        <div class="orbit-card oc-1">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
+          <span data-i18n="orbitTopics">15+ тем</span>
+        </div>
+        <div class="orbit-card oc-2">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          <span data-i18n="orbitProgress">Прогрес</span>
+        </div>
+        <div class="orbit-card oc-3">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/><path d="M18 14v6"/><path d="M15 17h6"/></svg>
+          <span data-i18n="orbitPractice">Практика</span>
+        </div>
+
+        <div class="code-window">
+          <div class="window-top">
+            <div class="traffic"><span></span><span></span><span></span></div>
+            <div class="window-title" data-i18n="windowTitle">lesson.html</div>
+          </div>
+          <div class="code-body">
+            <div class="code-line"><span class="line-num">01</span><span class="pill accent">&lt;section class="practice"&gt;</span></div>
+            <div class="code-line"><span class="line-num">02</span><span class="pill">&lt;h1&gt;<span data-i18n="codeLineTitle">Створи перший блок</span>&lt;/h1&gt;</span></div>
+            <div class="code-line"><span class="line-num">03</span><span class="pill">&lt;button&gt;<span data-i18n="codeLineButton">Перевірити</span>&lt;/button&gt;</span></div>
+            <div class="code-line"><span class="line-num">04</span><span class="pill accent">&lt;/section&gt;</span></div>
+
+            <div class="progress-card">
+              <div class="progress-top">
+                <div class="progress-title">CSS Grid</div>
+                <div class="progress-percent">74%</div>
+              </div>
+              <div class="progress-track"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-cards">
+      <article class="mini-card rv">
+        <div class="mini-icon">
+          <svg class="icon icon-lg" viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/>
+            <path d="M8 7h8"/>
+            <path d="M8 11h6"/>
+          </svg>
+        </div>
+        <h3 class="mini-title" data-i18n="introTitle1">Інтерактивні модулі</h3>
+        <p class="mini-text" data-i18n="introText1">Короткі теми з прикладами, перевірками й практичними завданнями після кожного блоку.</p>
+      </article>
+
+      <article class="mini-card rv">
+        <div class="mini-icon">
+          <svg class="icon icon-lg" viewBox="0 0 24 24">
+            <path d="M8 9 5 12l3 3"/>
+            <path d="m16 9 3 3-3 3"/>
+            <path d="m14 5-4 14"/>
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+          </svg>
+        </div>
+        <h3 class="mini-title" data-i18n="introTitle2">Редактор коду</h3>
+        <p class="mini-text" data-i18n="introText2">Пишіть і тестуйте код прямо у браузері без перемикання між різними сервісами.</p>
+      </article>
+
+      <article class="mini-card rv">
+        <div class="mini-icon">
+          <svg class="icon icon-lg" viewBox="0 0 24 24">
+            <path d="M4 19V5"/>
+            <path d="M4 19h16"/>
+            <path d="M8 16v-5"/>
+            <path d="M12 16V8"/>
+            <path d="M16 16v-9"/>
+          </svg>
+        </div>
+        <h3 class="mini-title" data-i18n="introTitle3">Аналітика прогресу</h3>
+        <p class="mini-text" data-i18n="introText3">Система показує, які теми вже засвоєні, а які варто повторити ще раз.</p>
+      </article>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label" data-i18n="statModules">модулі</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15<span>+</span></div>
+        <div class="stat-label" data-i18n="statTopics">теми</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label" data-i18n="statTasks">завдань</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label" data-i18n="statProgress">прогрес відстежується</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section modules-section" id="modules">
+    <div class="container">
+      <div class="section-head rv">
+        <span class="eyebrow" data-i18n="modulesEyebrow">Навчальні модулі</span>
+        <h2 class="section-title" data-i18n="modulesTitle">Три технології — один послідовний шлях</h2>
+        <p class="section-desc" data-i18n="modulesDesc">Почніть зі структури сторінки, перейдіть до стилів і завершіть інтерактивністю на JavaScript.</p>
+      </div>
+
+      <div class="modules-grid">
+        <article class="module-card rv" data-tech="HTML">
+          <div class="module-head">
+            <span class="module-level">Beginner</span>
+          </div>
+          <h3 class="mod-name">HTML</h3>
+          <p class="mod-desc" data-i18n="htmlDesc">Семантична структура, валідна розмітка та базова SEO-логіка для створення якісного каркаса сайту.</p>
+          <div class="mod-meta">
+            <span class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><path d="M5 5h14v14H5z"/></svg>
+              <span data-i18n="practicalTasks">Практичні завдання</span>
+            </span>
+            <span class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/><path d="M8 5v14"/><path d="M16 5v14"/></svg>
+              <span data-i18n="miniProjects">Міні-проєкти</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="module-card rv" data-tech="CSS">
+          <div class="module-head">
+            <span class="module-level">Beginner</span>
+          </div>
+          <h3 class="mod-name">CSS</h3>
+          <p class="mod-desc" data-i18n="cssDesc">Адаптивна верстка, Flexbox, Grid, стани елементів та анімації для сучасного інтерфейсу.</p>
+          <div class="mod-meta">
+            <span class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><path d="M5 5h14v14H5z"/></svg>
+              <span data-i18n="practicalTasks">Практичні завдання</span>
+            </span>
+            <span class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/><path d="M8 5v14"/><path d="M16 5v14"/></svg>
+              <span data-i18n="miniProjects">Міні-проєкти</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="module-card rv" data-tech="JS">
+          <div class="module-head">
+            <span class="module-level">Beginner</span>
+          </div>
+          <h3 class="mod-name">JS</h3>
+          <p class="mod-desc" data-i18n="jsDesc">DOM, події, умови, функції та логіка інтерфейсу, яка робить сторінки живими.</p>
+          <div class="mod-meta">
+            <span class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><path d="M5 5h14v14H5z"/></svg>
+              <span data-i18n="practicalTasks">Практичні завдання</span>
+            </span>
+            <span class="meta-pill">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/><path d="M8 5v14"/><path d="M16 5v14"/></svg>
+              <span data-i18n="miniProjects">Міні-проєкти</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head rv">
+        <span class="eyebrow" data-i18n="featuresEyebrow">Можливості</span>
+        <h2 class="section-title" data-i18n="featuresTitle">Все потрібне для ефективного навчання</h2>
+        <p class="section-desc" data-i18n="featuresDesc">Платформа поєднує теорію, практику, повторення й аналітику в одному зрозумілому інтерфейсі.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-main rv">
+          <div>
+            <div class="mini-icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24">
+                <path d="M12 3v18"/>
+                <path d="M3 12h18"/>
+                <path d="M18 6 6 18"/>
+                <circle cx="12" cy="12" r="8"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="personalTitle">Персоналізована траєкторія навчання</h3>
+            <p class="feature-desc" data-i18n="personalDesc">WebGuide аналізує відповіді та часті помилки, після чого підсилює саме ті теми, які потребують повторення.</p>
+          </div>
+
+          <div class="feature-note">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 3 3 21h18L12 3z"/>
+              <path d="M12 9v5"/>
+              <path d="M12 18h.01"/>
+            </svg>
+            <span data-i18n="personalNote">Рекомендації формуються на основі ваших відповідей, а не однакового сценарію для всіх користувачів.</span>
+          </div>
+        </article>
+
+        <div class="feature-stack">
+
+          <article class="feature-card rv">
+            <div class="feature-card-row">
+              <div class="mini-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M4 19V5"/>
+                  <path d="M4 19h16"/>
+                  <path d="M8 15l3-3 3 2 5-7"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="statsFeatureTitle">Статистика</h3>
+                <p data-i18n="statsFeatureDesc">Прогрес по модулях, темах і завданнях у зрозумілій формі.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card rv">
+            <div class="feature-card-row">
+              <div class="mini-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M5 4h10l4 4v12H5z"/>
+                  <path d="M15 4v4h4"/>
+                  <path d="M8 13h8"/>
+                  <path d="M8 17h6"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="notesFeatureTitle">Нотатки</h3>
+                <p data-i18n="notesFeatureDesc">Зберігайте власні пояснення, приклади й висновки до кожної теми.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card rv">
+            <div class="feature-card-row">
+              <div class="mini-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
+                  <path d="M8 11h6"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="searchFeatureTitle">Розумний пошук</h3>
+                <p data-i18n="searchFeatureDesc">Швидко знаходьте потрібні теми, терміни й завдання за модулем.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how-section" id="how">
+    <div class="container">
+      <div class="section-head rv">
+        <span class="eyebrow" data-i18n="howEyebrow">Як це працює</span>
+        <h2 class="section-title" data-i18n="howTitle">Чотири кроки до впевненого результату</h2>
+        <p class="section-desc" data-i18n="howDesc">Логіка проста: обираєте модуль, вивчаєте тему, практикуєтеся і відстежуєте прогрес.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card rv">
+          <div class="step-num">01</div>
+          <h3 data-i18n="step1Title">Оберіть модуль</h3>
+          <p data-i18n="step1Desc">Почніть з HTML, CSS або JavaScript залежно від вашої мети.</p>
+        </article>
+        <article class="step-card rv">
+          <div class="step-num">02</div>
+          <h3 data-i18n="step2Title">Пройдіть тему</h3>
+          <p data-i18n="step2Desc">Читайте коротку теорію, дивіться приклади й залишайте нотатки.</p>
+        </article>
+        <article class="step-card rv">
+          <div class="step-num">03</div>
+          <h3 data-i18n="step3Title">Закріпіть практикою</h3>
+          <p data-i18n="step3Desc">Виконуйте завдання та перевіряйте результат у редакторі коду.</p>
+        </article>
+        <article class="step-card rv">
+          <div class="step-num">04</div>
+          <h3 data-i18n="step4Title">Повторюйте слабке</h3>
+          <p data-i18n="step4Desc">Отримуйте рекомендації та повторюйте теми, де було найбільше помилок.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head rv">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title" data-i18n="faqTitle">Часті запитання</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item rv">
+          <button class="faq-q">
+            <span data-i18n="faqQ1">Для кого призначений WebGuide?</span>
+            <span class="faq-arrow">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner" data-i18n="faqA1">WebGuide орієнтований на початківців, які хочуть вивчити основи HTML, CSS та JavaScript з нуля. Попередні знання не потрібні.</div></div>
+        </div>
+
+        <div class="faq-item rv">
+          <button class="faq-q">
+            <span data-i18n="faqQ2">Чи потрібна реєстрація?</span>
+            <span class="faq-arrow">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner" data-i18n="faqA2">Так, реєстрація потрібна для збереження прогресу, нотаток і персоналізованих рекомендацій.</div></div>
+        </div>
+
+        <div class="faq-item rv">
+          <button class="faq-q">
+            <span data-i18n="faqQ3">Як працює персоналізація?</span>
+            <span class="faq-arrow">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner" data-i18n="faqA3">Система аналізує ваші відповіді та помилки. Якщо певна тема дається складніше, WebGuide частіше пропонує її для повторення.</div></div>
+        </div>
+
+        <div class="faq-item rv">
+          <button class="faq-q">
+            <span data-i18n="faqQ4">Чи зберігається мій прогрес?</span>
+            <span class="faq-arrow">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner" data-i18n="faqA4">Так, після реєстрації платформа зберігає виконані завдання, нотатки та результати навчання, щоб ви могли продовжити з потрібного місця.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section docs">
+    <div class="container">
+      <div class="section-head rv">
+        <span class="eyebrow" data-i18n="docsEyebrow">Документація</span>
+        <h2 class="section-title" data-i18n="docsTitle">Корисні сторінки</h2>
+      </div>
+
+      <div class="doc-cards rv">
+        <a href="guide.html" class="doc-card">
+          <span class="doc-left">
+            <span class="mini-icon">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/>
+              </svg>
+            </span>
+            <span class="doc-text">
+              <span class="doc-title" data-i18n="guideTitle">Посібник користувача</span>
+              <span class="doc-sub" data-i18n="guideSub">Інструкція з використання</span>
+            </span>
+          </span>
+          <svg class="icon doc-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+
+        <a href="eula.html" class="doc-card">
+          <span class="doc-left">
+            <span class="mini-icon">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M6 3h9l3 3v15H6z"/>
+                <path d="M15 3v4h4"/>
+                <path d="M9 13h6"/>
+                <path d="M9 17h4"/>
+              </svg>
+            </span>
+            <span class="doc-text">
+              <span class="doc-title" data-i18n="eulaTitle">Ліцензійна угода</span>
+              <span class="doc-sub" data-i18n="eulaSub">EULA та умови</span>
+            </span>
+          </span>
+          <svg class="icon doc-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div class="foot-logo"><span class="brand-web">Web</span><span class="brand-guide">Guide</span></div>
+    <div data-i18n="footerCopy">© 2026 WebGuide. Дудка Дарина. Усі права захищено.</div>
+    <div class="foot-links">
+      <a href="guide.html" data-i18n="navGuide">Посібник</a>
+      <a href="eula.html">EULA</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  // Theme toggle
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('webguide-theme') || 'light';
+  root.setAttribute('data-theme', savedTheme);
+
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('webguide-theme', nextTheme);
+  });
+
+  // Language toggle
+  const translations = {
+    uk: {
+      navAbout:'Про платформу',
+      navModules:'Модулі',
+      navFeatures:'Можливості',
+      navHow:'Як це працює',
+      navGuide:'Посібник',
+      login:'Увійти',
+      register:'Реєстрація',
+      heroKicker:'Інтерактивне навчання веброзробки',
+      heroTitleA:'Навчання, що',
+      heroTitleB:'підлаштовується',
+      heroTitleC:'під вас',
+      heroDesc:'WebGuide аналізує помилки, підказує слабкі місця та допомагає вивчати HTML, CSS і JavaScript через практику, короткі теми та персональні рекомендації.',
+      startBtn:'Розпочати шлях',
+      windowTitle:'lesson.html',
+      codeLineTitle:'Створи перший блок',
+      codeLineButton:'Перевірити',
+      orbitTopics:'15+ тем',
+      orbitProgress:'Прогрес',
+      orbitPractice:'Практика',
+      introTitle1:'Інтерактивні модулі',
+      introText1:'Короткі теми з прикладами, перевірками й практичними завданнями після кожного блоку.',
+      introTitle2:'Редактор коду',
+      introText2:'Пишіть і тестуйте код прямо у браузері без перемикання між різними сервісами.',
+      introTitle3:'Аналітика прогресу',
+      introText3:'Система показує, які теми вже засвоєні, а які варто повторити ще раз.',
+      statModules:'модулі',
+      statTopics:'теми',
+      statTasks:'завдань',
+      statProgress:'прогрес відстежується',
+      modulesEyebrow:'Навчальні модулі',
+      modulesTitle:'Три технології — один послідовний шлях',
+      modulesDesc:'Почніть зі структури сторінки, перейдіть до стилів і завершіть інтерактивністю на JavaScript.',
+      htmlDesc:'Семантична структура, валідна розмітка та базова SEO-логіка для створення якісного каркаса сайту.',
+      cssDesc:'Адаптивна верстка, Flexbox, Grid, стани елементів та анімації для сучасного інтерфейсу.',
+      jsDesc:'DOM, події, умови, функції та логіка інтерфейсу, яка робить сторінки живими.',
+      practicalTasks:'Практичні завдання',
+      miniProjects:'Міні-проєкти',
+      featuresEyebrow:'Можливості',
+      featuresTitle:'Все потрібне для ефективного навчання',
+      featuresDesc:'Платформа поєднує теорію, практику, повторення й аналітику в одному зрозумілому інтерфейсі.',
+      personalTitle:'Персоналізована траєкторія навчання',
+      personalDesc:'WebGuide аналізує відповіді та часті помилки, після чого підсилює саме ті теми, які потребують повторення.',
+      personalNote:'Рекомендації формуються на основі ваших відповідей, а не однакового сценарію для всіх користувачів.',
+      statsFeatureTitle:'Статистика',
+      statsFeatureDesc:'Прогрес по модулях, темах і завданнях у зрозумілій формі.',
+      notesFeatureTitle:'Нотатки',
+      notesFeatureDesc:'Зберігайте власні пояснення, приклади й висновки до кожної теми.',
+      searchFeatureTitle:'Розумний пошук',
+      searchFeatureDesc:'Швидко знаходьте потрібні теми, терміни й завдання за модулем.',
+      howEyebrow:'Як це працює',
+      howTitle:'Чотири кроки до впевненого результату',
+      howDesc:'Логіка проста: обираєте модуль, вивчаєте тему, практикуєтеся і відстежуєте прогрес.',
+      step1Title:'Оберіть модуль',
+      step1Desc:'Почніть з HTML, CSS або JavaScript залежно від вашої мети.',
+      step2Title:'Пройдіть тему',
+      step2Desc:'Читайте коротку теорію, дивіться приклади й залишайте нотатки.',
+      step3Title:'Закріпіть практикою',
+      step3Desc:'Виконуйте завдання та перевіряйте результат у редакторі коду.',
+      step4Title:'Повторюйте слабке',
+      step4Desc:'Отримуйте рекомендації та повторюйте теми, де було найбільше помилок.',
+      faqTitle:'Часті запитання',
+      faqQ1:'Для кого призначений WebGuide?',
+      faqA1:'WebGuide орієнтований на початківців, які хочуть вивчити основи HTML, CSS та JavaScript з нуля. Попередні знання не потрібні.',
+      faqQ2:'Чи потрібна реєстрація?',
+      faqA2:'Так, реєстрація потрібна для збереження прогресу, нотаток і персоналізованих рекомендацій.',
+      faqQ3:'Як працює персоналізація?',
+      faqA3:'Система аналізує ваші відповіді та помилки. Якщо певна тема дається складніше, WebGuide частіше пропонує її для повторення.',
+      faqQ4:'Чи зберігається мій прогрес?',
+      faqA4:'Так, після реєстрації платформа зберігає виконані завдання, нотатки та результати навчання, щоб ви могли продовжити з потрібного місця.',
+      docsEyebrow:'Документація',
+      docsTitle:'Корисні сторінки',
+      guideTitle:'Посібник користувача',
+      guideSub:'Інструкція з використання',
+      eulaTitle:'Ліцензійна угода',
+      eulaSub:'EULA та умови',
+      footerCopy:'© 2026 WebGuide. Дудка Дарина. Усі права захищено.'
+    },
+    en: {
+      navAbout:'About',
+      navModules:'Modules',
+      navFeatures:'Features',
+      navHow:'How it works',
+      navGuide:'Guide',
+      login:'Log in',
+      register:'Sign up',
+      heroKicker:'Interactive web development learning',
+      heroTitleA:'Learning that',
+      heroTitleB:'adapts',
+      heroTitleC:'to you',
+      heroDesc:'WebGuide analyzes mistakes, highlights weak points, and helps you learn HTML, CSS, and JavaScript through practice, short topics, and personal recommendations.',
+      startBtn:'Start learning',
+      windowTitle:'lesson.html',
+      codeLineTitle:'Create your first block',
+      codeLineButton:'Check',
+      orbitTopics:'15+ topics',
+      orbitProgress:'Progress',
+      orbitPractice:'Practice',
+      introTitle1:'Interactive modules',
+      introText1:'Short topics with examples, checks, and practical tasks after each block.',
+      introTitle2:'Code editor',
+      introText2:'Write and test code directly in the browser without switching between different services.',
+      introTitle3:'Progress analytics',
+      introText3:'The system shows which topics are already learned and which ones need review.',
+      statModules:'modules',
+      statTopics:'topics',
+      statTasks:'tasks',
+      statProgress:'progress tracking',
+      modulesEyebrow:'Learning modules',
+      modulesTitle:'Three technologies — one consistent path',
+      modulesDesc:'Start with page structure, move to styling, and finish with JavaScript interactivity.',
+      htmlDesc:'Semantic structure, valid markup, and basic SEO logic for building a solid website foundation.',
+      cssDesc:'Responsive layout, Flexbox, Grid, element states, and animations for a modern interface.',
+      jsDesc:'DOM, events, conditions, functions, and interface logic that make pages feel alive.',
+      practicalTasks:'Practical tasks',
+      miniProjects:'Mini projects',
+      featuresEyebrow:'Features',
+      featuresTitle:'Everything you need for effective learning',
+      featuresDesc:'The platform combines theory, practice, review, and analytics in one clear interface.',
+      personalTitle:'Personalized learning path',
+      personalDesc:'WebGuide analyzes answers and common mistakes, then strengthens the topics that need more review.',
+      personalNote:'Recommendations are based on your answers, not the same learning scenario for everyone.',
+      statsFeatureTitle:'Statistics',
+      statsFeatureDesc:'Progress across modules, topics, and tasks in a clear format.',
+      notesFeatureTitle:'Notes',
+      notesFeatureDesc:'Save your own explanations, examples, and conclusions for each topic.',
+      searchFeatureTitle:'Smart search',
+      searchFeatureDesc:'Quickly find topics, terms, and tasks by module.',
+      howEyebrow:'How it works',
+      howTitle:'Four steps to confident progress',
+      howDesc:'The logic is simple: choose a module, study a topic, practice, and track your progress.',
+      step1Title:'Choose a module',
+      step1Desc:'Start with HTML, CSS, or JavaScript depending on your goal.',
+      step2Title:'Study a topic',
+      step2Desc:'Read short theory, review examples, and leave notes.',
+      step3Title:'Practice',
+      step3Desc:'Complete tasks and check the result in the code editor.',
+      step4Title:'Review weak points',
+      step4Desc:'Get recommendations and repeat the topics where you made the most mistakes.',
+      faqTitle:'Frequently asked questions',
+      faqQ1:'Who is WebGuide for?',
+      faqA1:'WebGuide is designed for beginners who want to learn the basics of HTML, CSS, and JavaScript from scratch. No previous knowledge is required.',
+      faqQ2:'Is registration required?',
+      faqA2:'Yes, registration is needed to save progress, notes, and personalized recommendations.',
+      faqQ3:'How does personalization work?',
+      faqA3:'The system analyzes your answers and mistakes. If a topic is more difficult, WebGuide suggests reviewing it more often.',
+      faqQ4:'Is my progress saved?',
+      faqA4:'Yes, after registration the platform saves completed tasks, notes, and learning results so you can continue from the right place.',
+      docsEyebrow:'Documentation',
+      docsTitle:'Useful pages',
+      guideTitle:'User guide',
+      guideSub:'Instructions for using the platform',
+      eulaTitle:'License agreement',
+      eulaSub:'EULA and terms',
+      footerCopy:'© 2026 WebGuide. Daryna Dudka. All rights reserved.'
+    }
+  };
+
+  const langToggle = document.getElementById('langToggle');
+  let currentLang = localStorage.getItem('webguide-lang') || 'uk';
+
+
+  function applySelectorFallbacks(lang){
+    const t = translations[lang];
+
+    const orbitTopics = document.querySelector('.oc-1 span[data-i18n="orbitTopics"]');
+    if(orbitTopics) orbitTopics.textContent = t.orbitTopics;
+
+    const orbitProgress = document.querySelector('.oc-2 span[data-i18n="orbitProgress"]');
+    if(orbitProgress) orbitProgress.textContent = t.orbitProgress;
+
+    const orbitPractice = document.querySelector('.oc-3 span[data-i18n="orbitPractice"]');
+    if(orbitPractice) orbitPractice.textContent = t.orbitPractice;
+
+    const faqQuestions = document.querySelectorAll('.faq-q > span[data-i18n^="faqQ"]');
+    faqQuestions.forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(t[key]) el.textContent = t[key];
+    });
+  }
+
+  function applyLanguage(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    localStorage.setItem('webguide-lang', lang);
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(translations[lang][key]){
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    applySelectorFallbacks(lang);
+
+    if(langToggle){
+      langToggle.textContent = lang === 'uk' ? 'EN' : 'UK';
+      langToggle.setAttribute('aria-label', lang === 'uk' ? 'Switch to English' : 'Перемкнути українською');
+    }
+  }
+
+  langToggle?.addEventListener('click', () => {
+    applyLanguage(currentLang === 'uk' ? 'en' : 'uk');
+  });
+
+  applyLanguage(currentLang);
+
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry,index)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>entry.target.classList.add('on'), index * 70);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.08});
+
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>

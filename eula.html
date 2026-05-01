@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebGuide | Ліцензійна угода (EULA)</title>
+  <meta name="description" content="Ліцензійна угода кінцевого користувача WebGuide. Умови використання навчальної платформи, права користувача, дані та відповідальність."/>
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="shortcut icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="favicon.png"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+  <style>
+    *{padding:0;margin:0;box-sizing:border-box}
+
+    :root{
+      --bg:#f7f7fb;
+      --bg-soft:#efeff8;
+      --surface:#ffffff;
+      --surface-2:rgba(255,255,255,.76);
+      --text:#101322;
+      --muted:#667085;
+      --line:#e4e7f0;
+      --accent:#6557ff;
+      --accent-dark:#4338ca;
+      --accent-soft:#ebe9ff;
+      --radius-lg:28px;
+      --radius-md:20px;
+      --shadow-sm:0 8px 24px rgba(16,19,34,.06);
+      --shadow-md:0 22px 60px rgba(16,19,34,.10);
+    }
+
+    html[data-theme="dark"]{
+      --bg:#0d1020;
+      --bg-soft:#14182b;
+      --surface:#171b2f;
+      --surface-2:rgba(23,27,47,.76);
+      --text:#f5f7ff;
+      --muted:#aeb7cc;
+      --line:rgba(255,255,255,.12);
+      --accent:#8b7cff;
+      --accent-dark:#a99eff;
+      --accent-soft:rgba(139,124,255,.16);
+      --shadow-sm:0 8px 24px rgba(0,0,0,.22);
+      --shadow-md:0 24px 70px rgba(0,0,0,.34);
+    }
+
+    html{scroll-behavior:smooth}
+
+    body{
+      min-height:100vh;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(101,87,255,.16), transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(15,23,42,.08), transparent 30%),
+        linear-gradient(180deg,#fbfbff 0%,var(--bg) 45%,#ffffff 100%);
+      font-family:'Nunito Sans',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      overflow-x:hidden;
+      transition:background .25s ease,color .25s ease;
+    }
+
+    html[data-theme="dark"] body{
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139,124,255,.22), transparent 30%),
+        radial-gradient(circle at 88% 16%, rgba(255,255,255,.06), transparent 32%),
+        linear-gradient(180deg,#0a0d1a 0%,var(--bg) 48%,#0a0d1a 100%);
+    }
+
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+
+    .container{
+      width:min(1180px, calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    .icon{
+      width:24px;
+      height:24px;
+      stroke:currentColor;
+      fill:none;
+      stroke-width:1.8;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      flex-shrink:0;
+    }
+
+    .btn{
+      min-height:38px;
+      padding:0 16px;
+      border:1px solid transparent;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      color:#fff;
+      background:var(--accent);
+      font-size:13px;
+      font-weight:800;
+      line-height:1;
+      cursor:pointer;
+      transition:.25s ease;
+      box-shadow:0 10px 24px rgba(101,87,255,.22);
+      width:auto;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      background:var(--accent-dark);
+      box-shadow:0 16px 34px rgba(101,87,255,.28);
+    }
+
+    .btn-outline{
+      color:var(--text);
+      background:rgba(255,255,255,.65);
+      border-color:var(--line);
+      box-shadow:none;
+    }
+
+    html[data-theme="dark"] .btn-outline{
+      background:rgba(255,255,255,.06);
+    }
+
+    .btn-outline:hover{
+      color:var(--accent);
+      background:#fff;
+      border-color:rgba(101,87,255,.28);
+      box-shadow:0 12px 26px rgba(16,19,34,.06);
+    }
+
+    html[data-theme="dark"] .btn-outline:hover{
+      background:rgba(255,255,255,.1);
+    }
+
+    /* HEADER */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      padding:18px 0;
+      background:rgba(247,247,251,.78);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(228,231,240,.75);
+    }
+
+    html[data-theme="dark"] .header{
+      background:rgba(13,16,32,.78);
+      border-bottom-color:rgba(255,255,255,.1);
+    }
+
+    .header-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      font-size:20px;
+      letter-spacing:-.025em;
+      white-space:nowrap;
+    }
+
+    .logo-mark{
+      width:42px;
+      height:42px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+
+    .logo-mark img{
+      width:42px;
+      height:42px;
+      object-fit:contain;
+      display:block;
+    }
+
+    .brand-name{
+      display:inline-flex;
+      align-items:center;
+      gap:0;
+    }
+
+    .brand-web{color:var(--text)}
+    .brand-guide{color:var(--accent)}
+
+    .nav-list{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      list-style:none;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:800;
+    }
+
+    .nav-list a{
+      display:inline-flex;
+      padding:9px 11px;
+      border-radius:999px;
+      transition:.22s ease;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active{
+      color:var(--accent);
+      background:var(--accent-soft);
+    }
+
+    .header-controls{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .auth-buttons{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .icon-btn{
+      min-width:40px;
+      height:38px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text);
+      background:rgba(255,255,255,.62);
+      cursor:pointer;
+      transition:.22s ease;
+    }
+
+    html[data-theme="dark"] .icon-btn{
+      background:rgba(255,255,255,.06);
+    }
+
+    .icon-btn:hover{
+      color:var(--accent);
+      border-color:rgba(101,87,255,.28);
+      transform:translateY(-1px);
+    }
+
+    .lang-toggle{
+      min-width:42px;
+      height:38px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text);
+      background:rgba(255,255,255,.62);
+      font-size:12px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.22s ease;
+    }
+
+    html[data-theme="dark"] .lang-toggle{
+      background:rgba(255,255,255,.06);
+    }
+
+    .lang-toggle:hover{
+      color:var(--accent);
+      border-color:rgba(101,87,255,.28);
+      transform:translateY(-1px);
+    }
+
+    .theme-sun{display:none}
+    html[data-theme="dark"] .theme-moon{display:none}
+    html[data-theme="dark"] .theme-sun{display:block}
+
+    /* HERO */
+    .eula-hero{
+      padding:92px 0 70px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .eula-hero::before{
+      content:"";
+      position:absolute;
+      width:560px;
+      height:560px;
+      right:-140px;
+      top:-170px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(101,87,255,.18),transparent 68%);
+      pointer-events:none;
+    }
+
+    .eula-hero::after{
+      content:"";
+      position:absolute;
+      width:380px;
+      height:380px;
+      left:-120px;
+      bottom:-180px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(101,87,255,.12),transparent 70%);
+      pointer-events:none;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 340px;
+      align-items:center;
+      gap:54px;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-kicker{
+      width:max-content;
+      max-width:100%;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:22px;
+      padding:8px 12px;
+      border:1px solid rgba(101,87,255,.17);
+      border-radius:999px;
+      background:rgba(255,255,255,.72);
+      color:var(--muted);
+      font-size:13px;
+      font-weight:800;
+      box-shadow:var(--shadow-sm);
+    }
+
+    html[data-theme="dark"] .hero-kicker{
+      background:rgba(23,27,47,.72);
+      border-color:var(--line);
+    }
+
+    .hero-kicker .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 5px rgba(101,87,255,.12);
+    }
+
+    .eula-hero h1{
+      max-width:800px;
+      font-size:clamp(42px,5.8vw,70px);
+      line-height:.98;
+      letter-spacing:-.045em;
+      font-weight:900;
+    }
+
+    .eula-hero h1 span{
+      color:var(--accent);
+    }
+
+    .eula-hero p{
+      margin-top:24px;
+      max-width:680px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.75;
+    }
+
+    .meta-card{
+      padding:26px;
+      border-radius:34px;
+      background:rgba(255,255,255,.76);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-md);
+      transform:rotate(1.5deg);
+    }
+
+    html[data-theme="dark"] .meta-card{
+      background:var(--surface);
+    }
+
+    .meta-card h2{
+      color:var(--text);
+      font-size:22px;
+      line-height:1.1;
+      letter-spacing:-.03em;
+      font-weight:900;
+      margin-bottom:18px;
+    }
+
+    .meta-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .meta-item{
+      padding:14px;
+      border-radius:18px;
+      background:var(--bg-soft);
+      color:var(--muted);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .meta-item strong{
+      display:block;
+      color:var(--text);
+      font-size:14px;
+      margin-bottom:3px;
+    }
+
+    /* LAYOUT */
+    .eula-layout{
+      display:grid;
+      grid-template-columns:260px minmax(0,1fr);
+      gap:46px;
+      align-items:start;
+      padding:64px 0 96px;
+    }
+
+    .sidebar{
+      position:sticky;
+      top:104px;
+      padding:18px;
+      border-radius:24px;
+      background:rgba(255,255,255,.74);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+    }
+
+    html[data-theme="dark"] .sidebar{
+      background:var(--surface);
+    }
+
+    .sidebar-label{
+      padding:0 10px 12px;
+      color:var(--muted);
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .sidebar-links{
+      list-style:none;
+      display:grid;
+      gap:4px;
+    }
+
+    .sidebar-links a{
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:10px 11px;
+      border-radius:15px;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:800;
+      line-height:1.35;
+      transition:.2s ease;
+    }
+
+    .sidebar-links a:hover,
+    .sidebar-links a.active{
+      color:var(--accent);
+      background:var(--accent-soft);
+    }
+
+    .eula-content{
+      min-width:0;
+      display:grid;
+      gap:26px;
+    }
+
+    .eula-section,
+    .intro-callout,
+    .accept-box{
+      scroll-margin-top:118px;
+      padding:34px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:rgba(255,255,255,.78);
+      box-shadow:var(--shadow-sm);
+      overflow:hidden;
+      position:relative;
+    }
+
+    html[data-theme="dark"] .eula-section,
+    html[data-theme="dark"] .intro-callout,
+    html[data-theme="dark"] .accept-box{
+      background:var(--surface);
+    }
+
+    .eula-section::after{
+      content:attr(data-num);
+      position:absolute;
+      right:-8px;
+      bottom:-28px;
+      color:#111827;
+      opacity:.035;
+      font-size:118px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.08em;
+      pointer-events:none;
+    }
+
+    html[data-theme="dark"] .eula-section::after{
+      color:#fff;
+      opacity:.035;
+    }
+
+    .sec-eyebrow{
+      color:var(--accent);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      margin-bottom:7px;
+    }
+
+    .sec-title{
+      color:var(--text);
+      font-size:clamp(24px,3vw,34px);
+      line-height:1.08;
+      letter-spacing:-.035em;
+      font-weight:900;
+      margin-bottom:18px;
+    }
+
+    .eula-content p{
+      max-width:820px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.82;
+      margin-bottom:14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .eula-content strong{
+      color:var(--text);
+      font-weight:900;
+    }
+
+    .eula-list{
+      display:grid;
+      gap:10px;
+      list-style:none;
+      margin:18px 0 4px;
+      position:relative;
+      z-index:1;
+    }
+
+    .eula-list li{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:var(--surface);
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.65;
+    }
+
+    html[data-theme="dark"] .eula-list li{
+      background:rgba(255,255,255,.04);
+    }
+
+    .eula-list li::before{
+      content:"";
+      width:8px;
+      height:8px;
+      margin-top:9px;
+      border-radius:50%;
+      background:var(--accent);
+      flex-shrink:0;
+      box-shadow:0 0 0 5px var(--accent-soft);
+    }
+
+    .callout,
+    .intro-callout{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      background:#111827;
+      color:#dbeafe;
+    }
+
+    html[data-theme="dark"] .callout,
+    html[data-theme="dark"] .intro-callout{
+      background:#080b16;
+    }
+
+    .callout{
+      margin:22px 0 0;
+      padding:18px;
+      border-radius:22px;
+      position:relative;
+      z-index:1;
+    }
+
+    .callout svg,
+    .intro-callout svg{
+      color:#a5b4fc;
+      margin-top:2px;
+    }
+
+    .callout div,
+    .intro-callout div{
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .intro-callout strong,
+    .callout strong{
+      color:#fff;
+    }
+
+    .accept-box{
+      text-align:center;
+    }
+
+    .accept-box h3{
+      color:var(--text);
+      font-size:28px;
+      line-height:1.1;
+      letter-spacing:-.03em;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    .accept-box p{
+      margin:0 auto 22px;
+      max-width:620px;
+    }
+
+    .rv{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+    }
+
+    .rv.on{
+      opacity:1;
+      transform:none;
+    }
+
+    footer{
+      padding:34px 0;
+      color:rgba(255,255,255,.62);
+      background:#111827;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    html[data-theme="dark"] footer{
+      background:#080b16;
+    }
+
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .foot-logo{
+      color:#fff;
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:-.025em;
+    }
+
+    .foot-logo .brand-web{color:#fff}
+    .foot-logo .brand-guide{color:#a5b4fc}
+
+    .foot-links{
+      display:flex;
+      gap:18px;
+    }
+
+    .foot-links a{
+      transition:.22s ease;
+    }
+
+    .foot-links a:hover{
+      color:#fff;
+    }
+
+    @media (max-width:1050px){
+      .nav-list{display:none}
+      .hero-grid{grid-template-columns:1fr}
+      .meta-card{max-width:420px}
+      .eula-layout{grid-template-columns:1fr}
+      .sidebar{position:static}
+      .sidebar-links{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width:820px){
+      .container{width:min(100% - 28px,1180px)}
+      .eula-hero{padding:64px 0 52px}
+      .eula-hero h1{font-size:clamp(40px,12vw,60px)}
+      .eula-hero p{font-size:16px}
+      .eula-layout{padding:42px 0 72px}
+      .eula-section,.intro-callout,.accept-box{padding:26px}
+      .auth-buttons .btn-outline{display:none}
+    }
+
+    @media (max-width:560px){
+      .header{padding:14px 0}
+      .logo{font-size:18px}
+      .logo-mark,.logo-mark img{width:38px;height:38px}
+      .header-controls{gap:7px}
+      .icon-btn,.lang-toggle{min-width:36px;height:36px}
+      .btn{min-height:38px;padding:0 13px;font-size:12px}
+      .meta-card{transform:none}
+      .sidebar-links{grid-template-columns:1fr}
+      .eula-section,.intro-callout,.accept-box{padding:22px}
+      footer{text-align:center}
+      .footer-row{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-row">
+    <a href="index.html" class="logo" aria-label="WebGuide">
+      <span class="logo-mark">
+        <img src="favicon.png" alt="" aria-hidden="true"/>
+      </span>
+      <span class="brand-name"><span class="brand-web">Web</span><span class="brand-guide">Guide</span></span>
+    </a>
+
+    <nav aria-label="Головна навігація">
+      <ul class="nav-list">
+        <li><a href="index.html#about" data-i18n="navAbout">Про платформу</a></li>
+        <li><a href="index.html#modules" data-i18n="navModules">Модулі</a></li>
+        <li><a href="index.html#features" data-i18n="navFeatures">Можливості</a></li>
+        <li><a href="index.html#how" data-i18n="navHow">Як це працює</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="guide.html" data-i18n="navGuide" data-i18n="footerGuide" data-i18n="footerGuide">Посібник</a></li>
+        <li><a href="eula.html" class="active">EULA</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Перемкнути тему">
+        <svg class="icon theme-moon" style="width:17px;height:17px" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/>
+        </svg>
+        <svg class="icon theme-sun" style="width:17px;height:17px" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/>
+          <path d="M12 20v2"/>
+          <path d="M4.93 4.93l1.41 1.41"/>
+          <path d="M17.66 17.66l1.41 1.41"/>
+          <path d="M2 12h2"/>
+          <path d="M20 12h2"/>
+          <path d="M4.93 19.07l1.41-1.41"/>
+          <path d="M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      <div class="auth-buttons">
+        <a href="#" class="btn btn-outline" data-i18n="login">Увійти</a>
+        <a href="#" class="btn" data-i18n="register">Реєстрація</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="eula-hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="rv">
+        <div class="hero-kicker"><span class="dot"></span> <span data-i18n="heroKicker">Юридичний документ</span></div>
+        <h1><span data-i18n="heroTitleA">Ліцензійна угода</span> <span>WebGuide</span></h1>
+        <p data-i18n="heroDesc">Будь ласка, уважно прочитайте цю угоду перед використанням платформи. Реєстрація або використання WebGuide означає згоду з умовами цієї Ліцензійної угоди кінцевого користувача.</p>
+      </div>
+
+      <aside class="meta-card rv" aria-label="Інформація про документ">
+        <h2 data-i18n="metaTitle">Дані документа</h2>
+        <div class="meta-list">
+          <div class="meta-item"><strong data-i18n="metaVersionLabel">Версія</strong> <span>1.0</span></div>
+          <div class="meta-item"><strong data-i18n="metaDateLabel">Дата набрання чинності</strong> <span data-i18n="metaDateValue">2026 р.</span></div>
+          <div class="meta-item"><strong data-i18n="metaPlatformLabel">Платформа</strong> <span>WebGuide</span></div>
+          <div class="meta-item"><strong data-i18n="metaDeveloperLabel">Розробник</strong> <span data-i18n="developerName">Дудка Дарина</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="eula-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-label" data-i18n="sidebarLabel">Розділи</div>
+      <ul class="sidebar-links">
+        <li><a href="#s1" data-i18n="side1">1. Загальні положення</a></li>
+        <li><a href="#s2" data-i18n="side2">2. Надання ліцензії</a></li>
+        <li><a href="#s3" data-i18n="side3">3. Обмеження</a></li>
+        <li><a href="#s4" data-i18n="side4">4. Інтелектуальна власність</a></li>
+        <li><a href="#s5" data-i18n="side5">5. Дані та конфіденційність</a></li>
+        <li><a href="#s6" data-i18n="side6">6. Мова інтерфейсу</a></li>
+        <li><a href="#s7" data-i18n="side7">7. Відмова від гарантій</a></li>
+        <li><a href="#s8" data-i18n="side8">8. Відповідальність</a></li>
+        <li><a href="#s9" data-i18n="side9">9. Припинення дії</a></li>
+        <li><a href="#s10" data-i18n="side10">10. Зміни та контакти</a></li>
+      </ul>
+    </aside>
+
+    <main class="eula-content">
+
+      <div class="intro-callout rv">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 3 21h18L12 3z"/><path d="M12 9v5"/><path d="M12 18h.01"/></svg>
+        <div><strong data-i18n="importantStrong">Важливо:</strong> <span data-i18n="introCallout">цей документ підготовлений для навчального проєкту WebGuide. Він описує правила використання платформи, доступ до матеріалів, збереження прогресу та відповідальність користувача.</span></div>
+      </div>
+
+      <section class="eula-section rv" id="s1" data-num="01">
+        <div class="sec-eyebrow" data-i18n="section1" data-i18n="section1">Розділ 1</div>
+        <h2 class="sec-title" data-i18n="title1" data-i18n="title1">Загальні положення</h2>
+        <p data-i18n="s1p1" data-i18n="s1p1">Ця Ліцензійна угода кінцевого користувача («Угода») є документом між користувачем платформи WebGuide («Користувач») та розробником платформи WebGuide («Розробник»).</p>
+        <p data-i18n="s1p2" data-i18n="s1p2">Платформа WebGuide призначена для вивчення основ веброзробки — HTML, CSS та JavaScript — у форматі інтерактивних модулів, практичних завдань, персональних нотаток і аналітики прогресу.</p>
+        <p data-i18n="s1p3" data-i18n="s1p3">Якщо Користувач не погоджується з умовами цієї Угоди, він не повинен реєструватися або використовувати Платформу.</p>
+      </section>
+
+      <section class="eula-section rv" id="s2" data-num="02">
+        <div class="sec-eyebrow" data-i18n="section2" data-i18n="section2">Розділ 2</div>
+        <h2 class="sec-title" data-i18n="title2" data-i18n="title2">Надання ліцензії</h2>
+        <p data-i18n="s2p1" data-i18n="s2p1">Розробник надає Користувачу обмежену, невиключну та непередавану ліцензію на доступ і використання Платформи виключно для особистих навчальних цілей.</p>
+        <p data-i18n="s2p2" data-i18n="s2p2">Ця ліцензія дозволяє:</p>
+        <ul class="eula-list">
+          <li data-i18n="s2li1" data-i18n="s2li1">Реєструватися та отримувати доступ до навчальних матеріалів Платформи.</li>
+          <li data-i18n="s2li2" data-i18n="s2li2">Проходити навчальні модулі з HTML, CSS та JavaScript.</li>
+          <li data-i18n="s2li3" data-i18n="s2li3">Виконувати практичні завдання та використовувати навчальні приклади коду.</li>
+          <li data-i18n="s2li4" data-i18n="s2li4">Зберігати особисті нотатки, результати навчання та дані прогресу в акаунті.</li>
+          <li data-i18n="s2li5" data-i18n="s2li5">Використовувати функції аналітики, пошуку та персональних рекомендацій.</li>
+        </ul>
+      </section>
+
+      <section class="eula-section rv" id="s3" data-num="03">
+        <div class="sec-eyebrow" data-i18n="section3" data-i18n="section3">Розділ 3</div>
+        <h2 class="sec-title" data-i18n="title3" data-i18n="title3">Обмеження використання</h2>
+        <p data-i18n="s3p1" data-i18n="s3p1">Користувач не має права:</p>
+        <ul class="eula-list">
+          <li data-i18n="s3li1" data-i18n="s3li1">Копіювати, продавати або розповсюджувати навчальні матеріали Платформи без дозволу Розробника.</li>
+          <li data-i18n="s3li2" data-i18n="s3li2">Модифікувати, декомпілювати або здійснювати зворотну розробку Платформи.</li>
+          <li data-i18n="s3li3" data-i18n="s3li3">Передавати доступ до власного акаунта третім особам.</li>
+          <li data-i18n="s3li4" data-i18n="s3li4">Використовувати Платформу для незаконних дій або порушення прав інших осіб.</li>
+          <li data-i18n="s3li5" data-i18n="s3li5">Навмисно пошкоджувати роботу Платформи або намагатися отримати несанкціонований доступ до даних.</li>
+        </ul>
+      </section>
+
+      <section class="eula-section rv" id="s4" data-num="04">
+        <div class="sec-eyebrow" data-i18n="section4" data-i18n="section4">Розділ 4</div>
+        <h2 class="sec-title" data-i18n="title4" data-i18n="title4">Інтелектуальна власність</h2>
+        <p data-i18n="s4p1" data-i18n="s4p1">Платформа WebGuide, її структура, дизайн, навчальні матеріали, тексти, графічні елементи та програмний код є результатом роботи Розробника та захищаються нормами авторського права.</p>
+        <p data-i18n="s4p2" data-i18n="s4p2">Ця Угода не передає Користувачу права власності на Платформу або її матеріали. Користувач отримує лише право використовувати Платформу в межах умов цієї Угоди.</p>
+      </section>
+
+      <section class="eula-section rv" id="s5" data-num="05">
+        <div class="sec-eyebrow" data-i18n="section5" data-i18n="section5">Розділ 5</div>
+        <h2 class="sec-title" data-i18n="title5" data-i18n="title5">Дані користувача та конфіденційність</h2>
+        <p data-i18n="s5p1" data-i18n="s5p1">Для роботи Платформи можуть оброблятися мінімально необхідні дані: ім’я користувача, email, дані прогресу, результати завдань і особисті нотатки.</p>
+        <ul class="eula-list">
+          <li data-i18n="s5li1" data-i18n="s5li1">Дані використовуються для входу в акаунт, збереження прогресу та персоналізації навчання.</li>
+          <li data-i18n="s5li2" data-i18n="s5li2">Дані прогресу та нотатки доступні Користувачу у мобільному застосунку після входу в акаунт.</li>
+          <li data-i18n="s5li3" data-i18n="s5li3">Платформа не використовує персональні дані для рекламних цілей.</li>
+          <li data-i18n="s5li4" data-i18n="s5li4">Користувач може звернутися до Розробника щодо видалення або уточнення даних акаунта.</li>
+        </ul>
+        <div class="callout">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 15v2"/><path d="M7 10V8a5 5 0 0 1 10 0v2"/><rect x="5" y="10" width="14" height="11" rx="2"/></svg>
+          <div><strong data-i18n="securityStrong">Безпека даних:</strong> <span data-i18n="securityText">паролі та дані акаунта мають оброблятися з використанням безпечних методів зберігання та передачі.</span></div>
+        </div>
+      </section>
+
+      <section class="eula-section rv" id="s6" data-num="06">
+        <div class="sec-eyebrow" data-i18n="section6" data-i18n="section6">Розділ 6</div>
+        <h2 class="sec-title" data-i18n="title6" data-i18n="title6">Мова інтерфейсу</h2>
+        <p data-i18n="s6p1" data-i18n="s6p1">Платформа WebGuide може містити українську та англійську версії інтерфейсу. Перемикання мови використовується для зручності Користувача та не змінює змісту цієї Угоди.</p>
+        <p data-i18n="s6p2" data-i18n="s6p2">У разі розбіжностей між мовними версіями матеріалів перевага надається українській версії, якщо інше прямо не зазначено в Платформі.</p>
+      </section>
+
+      <section class="eula-section rv" id="s7" data-num="07">
+        <div class="sec-eyebrow" data-i18n="section7" data-i18n="section7">Розділ 7</div>
+        <h2 class="sec-title" data-i18n="title7" data-i18n="title7">Відмова від гарантій</h2>
+        <p data-i18n="s7p1" data-i18n="s7p1">Платформа надається у навчальних цілях у стані «як є». Розробник не гарантує, що Платформа працюватиме безперервно, без помилок або повністю відповідатиме очікуванням кожного Користувача.</p>
+        <ul class="eula-list">
+          <li data-i18n="s7li1" data-i18n="s7li1">Навчальні матеріали можуть оновлюватися, змінюватися або доповнюватися.</li>
+          <li data-i18n="s7li2" data-i18n="s7li2">Функції Платформи можуть змінюватися під час розвитку проєкту.</li>
+          <li data-i18n="s7li3" data-i18n="s7li3">Користувач самостійно відповідає за використання отриманих знань на практиці.</li>
+        </ul>
+      </section>
+
+      <section class="eula-section rv" id="s8" data-num="08">
+        <div class="sec-eyebrow" data-i18n="section8" data-i18n="section8">Розділ 8</div>
+        <h2 class="sec-title" data-i18n="title8" data-i18n="title8">Обмеження відповідальності</h2>
+        <p data-i18n="s8p1" data-i18n="s8p1">Розробник не несе відповідальності за прямі, непрямі або випадкові збитки, які можуть виникнути через використання або неможливість використання Платформи.</p>
+        <div class="callout">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 3 21h18L12 3z"/><path d="M12 9v5"/><path d="M12 18h.01"/></svg>
+          <div><strong data-i18n="warningStrong">Увага:</strong> <span data-i18n="warningText">скидання прогресу в налаштуваннях може бути незворотною дією. Перед підтвердженням цієї дії Користувач має переконатися, що справді хоче видалити результати навчання.</span></div>
+        </div>
+      </section>
+
+      <section class="eula-section rv" id="s9" data-num="09">
+        <div class="sec-eyebrow" data-i18n="section9" data-i18n="section9">Розділ 9</div>
+        <h2 class="sec-title" data-i18n="title9" data-i18n="title9">Припинення дії угоди</h2>
+        <p data-i18n="s9p1" data-i18n="s9p1">Ця Угода діє протягом усього часу використання Платформи. Дія Угоди може бути припинена, якщо Користувач порушує її умови.</p>
+        <p data-i18n="s9p2" data-i18n="s9p2">Розробник має право обмежити або припинити доступ до акаунта у випадку порушення правил використання Платформи.</p>
+      </section>
+
+      <section class="eula-section rv" id="s10" data-num="10">
+        <div class="sec-eyebrow" data-i18n="section10" data-i18n="section10">Розділ 10</div>
+        <h2 class="sec-title" data-i18n="title10" data-i18n="title10">Зміни до угоди та контакти</h2>
+        <p data-i18n="s10p1" data-i18n="s10p1">Розробник може оновлювати цю Угоду у разі зміни функцій Платформи, вимог безпеки або правових умов. Продовження використання Платформи після оновлення означає згоду з новою версією Угоди.</p>
+        <ul class="eula-list">
+          <li><strong data-i18n="platformStrong" data-i18n="platformStrong">Платформа:</strong> WebGuide</li>
+          <li><strong data-i18n="developerStrong" data-i18n="developerStrong">Розробник:</strong> Дудка Дарина</li>
+          <li><strong data-i18n="yearStrong" data-i18n="yearStrong">Рік розробки:</strong> 2026</li>
+          <li><strong data-i18n="jurisdictionStrong" data-i18n="jurisdictionStrong">Юрисдикція:</strong> законодавство України</li>
+        </ul>
+      </section>
+
+      <div class="accept-box rv">
+        <h3 data-i18n="acceptTitle" data-i18n="acceptTitle">Ви погоджуєтесь з умовами</h3>
+        <p data-i18n="acceptText" data-i18n="acceptText">Реєстрація або використання платформи WebGuide означає повну та беззастережну згоду з умовами цієї Ліцензійної угоди кінцевого користувача.</p>
+        <a href="index.html" class="btn">
+          <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span data-i18n="backHome">Повернутись на головну</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-row">
+    <div class="foot-logo"><span class="brand-web">Web</span><span class="brand-guide">Guide</span></div>
+    <div data-i18n="footerCopy" data-i18n="footerCopy">EULA · версія 1.0 · 2026 · Дудка Дарина</div>
+    <div class="foot-links">
+      <a href="index.html" data-i18n="footerHome" data-i18n="footerHome">Головна</a>
+      <a href="guide.html" data-i18n="footerGuide" data-i18n="footerGuide">Посібник</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('webguide-theme') || 'light';
+  root.setAttribute('data-theme', savedTheme);
+
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('webguide-theme', nextTheme);
+  });
+
+
+  // Language toggle
+  const translations = {
+    uk: {
+      navAbout:'Про платформу', navModules:'Модулі', navFeatures:'Можливості', navHow:'Як це працює', navGuide:'Посібник',
+      login:'Увійти', register:'Реєстрація',
+      heroKicker:'Юридичний документ', heroTitleA:'Ліцензійна угода',
+      heroDesc:'Будь ласка, уважно прочитайте цю угоду перед використанням платформи. Реєстрація або використання WebGuide означає згоду з умовами цієї Ліцензійної угоди кінцевого користувача.',
+      metaTitle:'Дані документа', metaVersionLabel:'Версія', metaDateLabel:'Дата набрання чинності', metaDateValue:'2026 р.', metaPlatformLabel:'Платформа', metaDeveloperLabel:'Розробник',
+      sidebarLabel:'Розділи',
+      side1:'1. Загальні положення', side2:'2. Надання ліцензії', side3:'3. Обмеження', side4:'4. Інтелектуальна власність', side5:'5. Дані та конфіденційність', side6:'6. Мова інтерфейсу', side7:'7. Відмова від гарантій', side8:'8. Відповідальність', side9:'9. Припинення дії', side10:'10. Зміни та контакти',
+      importantStrong:'Важливо:', introCallout:'цей документ підготовлений для навчального проєкту WebGuide. Він описує правила використання платформи, доступ до матеріалів, збереження прогресу та відповідальність користувача.',
+      section1:'Розділ 1', title1:'Загальні положення',
+      s1p1:'Ця Ліцензійна угода кінцевого користувача («Угода») є документом між користувачем платформи WebGuide («Користувач») та розробником платформи WebGuide («Розробник»).',
+      s1p2:'Платформа WebGuide призначена для вивчення основ веброзробки — HTML, CSS та JavaScript — у форматі інтерактивних модулів, практичних завдань, персональних нотаток і аналітики прогресу.',
+      s1p3:'Якщо Користувач не погоджується з умовами цієї Угоди, він не повинен реєструватися або використовувати Платформу.',
+      section2:'Розділ 2', title2:'Надання ліцензії',
+      s2p1:'Розробник надає Користувачу обмежену, невиключну та непередавану ліцензію на доступ і використання Платформи виключно для особистих навчальних цілей.',
+      s2p2:'Ця ліцензія дозволяє:',
+      s2li1:'Реєструватися та отримувати доступ до навчальних матеріалів Платформи.',
+      s2li2:'Проходити навчальні модулі з HTML, CSS та JavaScript.',
+      s2li3:'Виконувати практичні завдання та використовувати навчальні приклади коду.',
+      s2li4:'Зберігати особисті нотатки, результати навчання та дані прогресу в акаунті.',
+      s2li5:'Використовувати функції аналітики, пошуку та персональних рекомендацій.',
+      section3:'Розділ 3', title3:'Обмеження використання',
+      s3p1:'Користувач не має права:',
+      s3li1:'Копіювати, продавати або розповсюджувати навчальні матеріали Платформи без дозволу Розробника.',
+      s3li2:'Модифікувати, декомпілювати або здійснювати зворотну розробку Платформи.',
+      s3li3:'Передавати доступ до власного акаунта третім особам.',
+      s3li4:'Використовувати Платформу для незаконних дій або порушення прав інших осіб.',
+      s3li5:'Навмисно пошкоджувати роботу Платформи або намагатися отримати несанкціонований доступ до даних.',
+      section4:'Розділ 4', title4:'Інтелектуальна власність',
+      s4p1:'Платформа WebGuide, її структура, дизайн, навчальні матеріали, тексти, графічні елементи та програмний код є результатом роботи Розробника та захищаються нормами авторського права.',
+      s4p2:'Ця Угода не передає Користувачу права власності на Платформу або її матеріали. Користувач отримує лише право використовувати Платформу в межах умов цієї Угоди.',
+      section5:'Розділ 5', title5:'Дані користувача та конфіденційність',
+      s5p1:'Для роботи Платформи можуть оброблятися мінімально необхідні дані: ім’я користувача, email, дані прогресу, результати завдань і особисті нотатки.',
+      s5li1:'Дані використовуються для входу в акаунт, збереження прогресу та персоналізації навчання.',
+      s5li2:'Дані прогресу та нотатки доступні Користувачу у мобільному застосунку після входу в акаунт.',
+      s5li3:'Платформа не використовує персональні дані для рекламних цілей.',
+      s5li4:'Користувач може звернутися до Розробника щодо видалення або уточнення даних акаунта.',
+      securityStrong:'Безпека даних:', securityText:'паролі та дані акаунта мають оброблятися з використанням безпечних методів зберігання та передачі.',
+      section6:'Розділ 6', title6:'Мова інтерфейсу',
+      s6p1:'Платформа WebGuide може містити українську та англійську версії інтерфейсу. Перемикання мови використовується для зручності Користувача та не змінює змісту цієї Угоди.',
+      s6p2:'У разі розбіжностей між мовними версіями матеріалів перевага надається українській версії, якщо інше прямо не зазначено в Платформі.',
+      section7:'Розділ 7', title7:'Відмова від гарантій',
+      s7p1:'Платформа надається у навчальних цілях у стані «як є». Розробник не гарантує, що Платформа працюватиме безперервно, без помилок або повністю відповідатиме очікуванням кожного Користувача.',
+      s7li1:'Навчальні матеріали можуть оновлюватися, змінюватися або доповнюватися.',
+      s7li2:'Функції Платформи можуть змінюватися під час розвитку проєкту.',
+      s7li3:'Користувач самостійно відповідає за використання отриманих знань на практиці.',
+      section8:'Розділ 8', title8:'Обмеження відповідальності',
+      s8p1:'Розробник не несе відповідальності за прямі, непрямі або випадкові збитки, які можуть виникнути через використання або неможливість використання Платформи.',
+      warningStrong:'Увага:', warningText:'скидання прогресу в налаштуваннях може бути незворотною дією. Перед підтвердженням цієї дії Користувач має переконатися, що справді хоче видалити результати навчання.',
+      section9:'Розділ 9', title9:'Припинення дії угоди',
+      s9p1:'Ця Угода діє протягом усього часу використання Платформи. Дія Угоди може бути припинена, якщо Користувач порушує її умови.',
+      s9p2:'Розробник має право обмежити або припинити доступ до акаунта у випадку порушення правил використання Платформи.',
+      section10:'Розділ 10', title10:'Зміни до угоди та контакти',
+      s10p1:'Розробник може оновлювати цю Угоду у разі зміни функцій Платформи, вимог безпеки або правових умов. Продовження використання Платформи після оновлення означає згоду з новою версією Угоди.',
+      platformStrong:'Платформа:', developerStrong:'Розробник:', developerName:'Дудка Дарина', yearStrong:'Рік розробки:', jurisdictionStrong:'Юрисдикція:', jurisdictionValue:'законодавство України',
+      acceptTitle:'Ви погоджуєтесь з умовами', acceptText:'Реєстрація або використання платформи WebGuide означає повну та беззастережну згоду з умовами цієї Ліцензійної угоди кінцевого користувача.', backHome:'Повернутись на головну',
+      footerCopy:'EULA · версія 1.0 · 2026 · Дудка Дарина', footerHome:'Головна', footerGuide:'Посібник'
+    },
+    en: {
+      navAbout:'About', navModules:'Modules', navFeatures:'Features', navHow:'How it works', navGuide:'Guide',
+      login:'Log in', register:'Sign up',
+      heroKicker:'Legal document', heroTitleA:'License Agreement',
+      heroDesc:'Please read this agreement carefully before using the platform. Registration or use of WebGuide means you agree to the terms of this End User License Agreement.',
+      metaTitle:'Document details', metaVersionLabel:'Version', metaDateLabel:'Effective date', metaDateValue:'2026', metaPlatformLabel:'Platform', metaDeveloperLabel:'Developer',
+      sidebarLabel:'Sections',
+      side1:'1. General provisions', side2:'2. License grant', side3:'3. Restrictions', side4:'4. Intellectual property', side5:'5. Data and privacy', side6:'6. Interface language', side7:'7. Disclaimer of warranties', side8:'8. Liability', side9:'9. Termination', side10:'10. Changes and contacts',
+      importantStrong:'Important:', introCallout:'this document was prepared for the WebGuide educational project. It describes the rules for using the platform, access to materials, progress saving, and user responsibility.',
+      section1:'Section 1', title1:'General provisions',
+      s1p1:'This End User License Agreement (“Agreement”) is a document between the user of the WebGuide platform (“User”) and the developer of the WebGuide platform (“Developer”).',
+      s1p2:'The WebGuide platform is intended for learning the basics of web development — HTML, CSS, and JavaScript — through interactive modules, practical tasks, personal notes, and progress analytics.',
+      s1p3:'If the User does not agree to the terms of this Agreement, they should not register or use the Platform.',
+      section2:'Section 2', title2:'License grant',
+      s2p1:'The Developer grants the User a limited, non-exclusive, non-transferable license to access and use the Platform solely for personal educational purposes.',
+      s2p2:'This license allows the User to:',
+      s2li1:'Register and access the Platform’s learning materials.',
+      s2li2:'Complete HTML, CSS, and JavaScript learning modules.',
+      s2li3:'Complete practical tasks and use educational code examples.',
+      s2li4:'Save personal notes, learning results, and progress data in the account.',
+      s2li5:'Use analytics, search, and personalized recommendation features.',
+      section3:'Section 3', title3:'Use restrictions',
+      s3p1:'The User may not:',
+      s3li1:'Copy, sell, or distribute the Platform’s learning materials without the Developer’s permission.',
+      s3li2:'Modify, decompile, or reverse engineer the Platform.',
+      s3li3:'Transfer access to their own account to third parties.',
+      s3li4:'Use the Platform for illegal actions or to violate the rights of others.',
+      s3li5:'Intentionally damage the Platform or attempt to gain unauthorized access to data.',
+      section4:'Section 4', title4:'Intellectual property',
+      s4p1:'The WebGuide platform, its structure, design, learning materials, texts, graphic elements, and program code are the result of the Developer’s work and are protected by copyright rules.',
+      s4p2:'This Agreement does not transfer ownership rights to the Platform or its materials. The User only receives the right to use the Platform within the terms of this Agreement.',
+      section5:'Section 5', title5:'User data and privacy',
+      s5p1:'To operate the Platform, the minimum necessary data may be processed: username, email, progress data, task results, and personal notes.',
+      s5li1:'Data is used for account login, progress saving, and learning personalization.',
+      s5li2:'Progress data and notes are available to the User in the mobile application after logging in.',
+      s5li3:'The Platform does not use personal data for advertising purposes.',
+      s5li4:'The User may contact the Developer regarding deletion or clarification of account data.',
+      securityStrong:'Data security:', securityText:'passwords and account data should be processed using secure storage and transmission methods.',
+      section6:'Section 6', title6:'Interface language',
+      s6p1:'The WebGuide platform may include Ukrainian and English interface versions. Language switching is used for User convenience and does not change the meaning of this Agreement.',
+      s6p2:'If there are differences between language versions of materials, the Ukrainian version prevails unless otherwise expressly stated in the Platform.',
+      section7:'Section 7', title7:'Disclaimer of warranties',
+      s7p1:'The Platform is provided for educational purposes “as is.” The Developer does not guarantee that the Platform will operate continuously, without errors, or fully meet every User’s expectations.',
+      s7li1:'Learning materials may be updated, changed, or expanded.',
+      s7li2:'Platform features may change as the project develops.',
+      s7li3:'The User is responsible for applying the acquired knowledge in practice.',
+      section8:'Section 8', title8:'Limitation of liability',
+      s8p1:'The Developer is not responsible for direct, indirect, or incidental losses that may arise from using or being unable to use the Platform.',
+      warningStrong:'Warning:', warningText:'resetting progress in the settings may be irreversible. Before confirming this action, the User should make sure they really want to delete learning results.',
+      section9:'Section 9', title9:'Termination',
+      s9p1:'This Agreement remains effective throughout the use of the Platform. The Agreement may be terminated if the User violates its terms.',
+      s9p2:'The Developer may restrict or terminate access to the account if the Platform rules are violated.',
+      section10:'Section 10', title10:'Changes and contacts',
+      s10p1:'The Developer may update this Agreement if Platform features, security requirements, or legal conditions change. Continued use of the Platform after an update means acceptance of the new version of the Agreement.',
+      platformStrong:'Platform:', developerStrong:'Developer:', developerName:'Daryna Dudka', yearStrong:'Year of development:', jurisdictionStrong:'Jurisdiction:', jurisdictionValue:'laws of Ukraine',
+      acceptTitle:'You agree to the terms', acceptText:'Registration or use of the WebGuide platform means full and unconditional agreement with the terms of this End User License Agreement.', backHome:'Back to home',
+      footerCopy:'EULA · version 1.0 · 2026 · Daryna Dudka', footerHome:'Home', footerGuide:'Guide'
+    }
+  };
+
+  const langToggle = document.getElementById('langToggle');
+  let currentLang = localStorage.getItem('webguide-lang') || 'uk';
+
+  function applyLanguage(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    localStorage.setItem('webguide-lang', lang);
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(translations[lang][key]){
+        el.textContent = translations[lang][key];
+      }
+    });
+
+
+    const introCalloutText = document.querySelector('[data-i18n="introCallout"]');
+    if(introCalloutText && translations[lang].introCallout) introCalloutText.textContent = translations[lang].introCallout;
+
+    const backHomeText = document.querySelector('[data-i18n="backHome"]');
+    if(backHomeText && translations[lang].backHome) backHomeText.textContent = translations[lang].backHome;
+
+    if(langToggle){
+      langToggle.textContent = lang === 'uk' ? 'EN' : 'UK';
+      langToggle.setAttribute('aria-label', lang === 'uk' ? 'Switch to English' : 'Перемкнути українською');
+    }
+  }
+
+  langToggle?.addEventListener('click', () => {
+    applyLanguage(currentLang === 'uk' ? 'en' : 'uk');
+  });
+
+  applyLanguage(currentLang);
+
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry,index)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>entry.target.classList.add('on'), index * 70);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.08});
+
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  const sections = document.querySelectorAll('.eula-section');
+  const links = document.querySelectorAll('.sidebar-links a');
+
+  function setActiveLink(){
+    let current = '';
+    sections.forEach(section => {
+      if(window.scrollY >= section.offsetTop - 150) current = section.id;
+    });
+
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', setActiveLink);
+  setActiveLink();
+</script>
+</body>
+</html>
